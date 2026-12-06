@@ -65,3 +65,10 @@ A pasta images/arquivo-enje/enje-1986-02 inclui fotografias iniciais e o manifes
 ATUALIZAÇÃO — XXXVII ENJE (2024)
 --------------------------------
 Foram adicionadas fotografias fornecidas para a edição de 2024 à pasta images/arquivo-enje/enje-2024-37/. O manifesto externo e o manifesto incorporado no JavaScript foram sincronizados para que a galeria também funcione em alojamento estático e em pré-visualização local.
+
+
+ATUALIZAÇÃO — IV ENJE (1987)
+----------------------------
+A pasta images/arquivo-enje/enje-1987-04/ recebeu seis registos visuais fornecidos para a edição de Lisboa, 1 e 2 de maio de 1987. O manifesto externo (gallery-manifest.json) e o manifesto incorporado em script.js foram atualizados. A galeria funciona em alojamento estático e na pré-visualização local; num servidor com PHP ativo, gallery.php deteta os ficheiros da pasta automaticamente.
+
+A ficha histórica foi complementada com informação do Jornal Espírita, Ano IV, n.º 42 (maio de 1987) e n.º 43 (junho de 1987), e com duas sínteses documentais sobre os debates. As lacunas ainda não confirmadas estão assinaladas na própria ficha.
