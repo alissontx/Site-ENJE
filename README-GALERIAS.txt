@@ -72,3 +72,15 @@ ATUALIZAÇÃO — IV ENJE (1987)
 A pasta images/arquivo-enje/enje-1987-04/ recebeu seis registos visuais fornecidos para a edição de Lisboa, 1 e 2 de maio de 1987. O manifesto externo (gallery-manifest.json) e o manifesto incorporado em script.js foram atualizados. A galeria funciona em alojamento estático e na pré-visualização local; num servidor com PHP ativo, gallery.php deteta os ficheiros da pasta automaticamente.
 
 A ficha histórica foi complementada com informação do Jornal Espírita, Ano IV, n.º 42 (maio de 1987) e n.º 43 (junho de 1987), e com duas sínteses documentais sobre os debates. As lacunas ainda não confirmadas estão assinaladas na própria ficha.
+
+
+ATUALIZAÇÃO — V ENJE (1987)
+---------------------------
+A pasta images/arquivo-enje/enje-1987-05 recebeu 60 registos visuais fornecidos para o V ENJE, incluindo fotografias, digitalizações e capturas de imagem de registos audiovisuais. O manifesto externo (gallery-manifest.json) e o manifesto incorporado em script.js foram sincronizados para funcionamento em alojamento estático e na pré-visualização local.
+
+A ficha do V ENJE foi complementada com dados do Jornal Espírita e com a síntese documental fornecida: data e local, atividades culturais, temas, participação, cobertura mediática, conclusões, fontes e notas de verificação. O tema geral oficial permanece assinalado como não localizado. A estimativa de mais de 150 jovens é atribuída à reportagem contemporânea, não apresentada como contagem oficial.
+
+Foram adicionados à pasta documents/enje-1987-05/ o estudo digitalizado sobre homossexualidade (PDF) e a ficha histórica e de registos audiovisuais (DOCX). A ficha também inclui ligações para as quatro partes audiovisuais do V ENJE e para a entrevista prévia na TV Regional de Braga.
+
+A organização, o endereço exato do auditório e outros elementos ainda não confirmados permanecem assinalados como pendentes. Não foram criadas fotografias nem imagens ilustrativas.
+O ficheiro documents/enje-1987-05/indice-das-imagens.txt relaciona os nomes numerados da galeria com os nomes originais dos ficheiros no ZIP fornecido.

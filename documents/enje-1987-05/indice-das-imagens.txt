@@ -1,0 +1,64 @@
+V ENJE — ÍNDICE DOS REGISTOS VISUAIS
+As imagens foram numeradas pela ordem em que aparecem no ZIP FOTOS(2).zip.
+Os ficheiros originais foram preservados sem alterações visuais.
+
+foto-01.png  <-  FOTOS/1.png
+foto-02.jpg  <-  FOTOS/enje-05 - Copia.jpg
+foto-03.jpg  <-  FOTOS/enje-05.jpg
+foto-04.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.44.jpeg
+foto-05.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.45 (1).jpeg
+foto-06.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.45 (2).jpeg
+foto-07.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.45 (3).jpeg
+foto-08.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.45 (4).jpeg
+foto-09.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.45.jpeg
+foto-10.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.46 (1).jpeg
+foto-11.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.46 (2).jpeg
+foto-12.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.46 (3).jpeg
+foto-13.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.46 (4).jpeg
+foto-14.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.46.jpeg
+foto-15.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.47 (1).jpeg
+foto-16.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.47 (2).jpeg
+foto-17.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.47 (3).jpeg
+foto-18.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.47 (4).jpeg
+foto-19.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.47 (5).jpeg
+foto-20.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.47.jpeg
+foto-21.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.48 (1).jpeg
+foto-22.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.48 (2).jpeg
+foto-23.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.48.jpeg
+foto-24.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.49 (1).jpeg
+foto-25.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.49.jpeg
+foto-26.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.50 (1).jpeg
+foto-27.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.50.jpeg
+foto-28.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.51 (1).jpeg
+foto-29.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.51 (2).jpeg
+foto-30.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.51 (3).jpeg
+foto-31.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.51 (4).jpeg
+foto-32.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.51 (5).jpeg
+foto-33.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.51.jpeg
+foto-34.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.52 (1).jpeg
+foto-35.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.52 (2).jpeg
+foto-36.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.52 (3).jpeg
+foto-37.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.52 (4).jpeg
+foto-38.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.52.jpeg
+foto-39.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53 (1).jpeg
+foto-40.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53 (2).jpeg
+foto-41.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53 (3).jpeg
+foto-42.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53 (4).jpeg
+foto-43.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53 (5).jpeg
+foto-44.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53 (6).jpeg
+foto-45.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53 (7).jpeg
+foto-46.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53 (8).jpeg
+foto-47.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.53.jpeg
+foto-48.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.54 (1).jpeg
+foto-49.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.54 (2).jpeg
+foto-50.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.54 (3).jpeg
+foto-51.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.54 (4).jpeg
+foto-52.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.54.jpeg
+foto-53.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.55 (1).jpeg
+foto-54.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.55 (2).jpeg
+foto-55.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.55 (3).jpeg
+foto-56.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.55 (4).jpeg
+foto-57.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.55 (5).jpeg
+foto-58.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.55 (6).jpeg
+foto-59.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.55.jpeg
+foto-60.jpeg  <-  FOTOS/Print - Vídeos/WhatsApp Image 2026-12-06 at 21.30.56.jpeg

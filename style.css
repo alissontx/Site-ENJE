@@ -378,3 +378,16 @@ h2 {
   .timeline-item { width: 78vw; flex-basis: 78vw; }
   .timeline-card h3 { font-size: 27px; }
 }
+
+/* Recursos documentais do arquivo histórico de cada edição */
+.archive-resource-list a {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-decoration-color: rgba(36, 57, 91, .28);
+  text-underline-offset: 3px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.archive-resource-list a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
