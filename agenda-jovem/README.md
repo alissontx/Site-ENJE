@@ -6,34 +6,62 @@
 
 - `index.html` — página principal da Agenda Jovem.
 - `css/style.css` — identidade visual, responsividade e animação de fundo.
-- `js/app.js` — carregamento, pesquisa e filtragem dos eventos.
-- `dados/eventos.json` — cadastro manual dos eventos.
-- `imagens/` — reservado para materiais visuais futuros, caso sejam necessários.
+- `js/encontros.js` — dados exclusivos da categoria Encontros.
+- `js/convites.js` — dados exclusivos da categoria Convites.
+- `js/app.js` — apresentação, pesquisa, filtragem e navegação.
+- `README.md` — instruções de manutenção.
 
-## Como adicionar ou atualizar eventos
+## Categorias editoriais
 
-Edite `dados/eventos.json`. Cada objeto representa um evento. Mantenha os campos:
+A Agenda possui duas categorias principais:
+
+- **Encontros**: atividades, eventos e iniciativas acompanhadas pela Agenda Jovem.
+- **Convites**: eventos promovidos por outras casas ou entidades e divulgados pela Agenda Jovem.
+
+O Grupo de Estudos da Juventude Espírita Mundial (CEI) permanece em **Encontros**, identificado adicionalmente como **Grupo de estudos**, pois é uma atividade regular de estudo e confraternização, não um convite pontual.
+
+## Registos atuais
+
+### Encontros
+
+1. 39.º Encontro Nacional de Jovens Espíritas — 29 e 30 de maio de 2027.
+2. 2.º Encontro Mundial da Juventude Espírita — previsto para 2028; data e local a confirmar.
+3. Grupo de Estudos da Juventude Espírita Mundial (CEI) — último domingo de cada mês, em formato virtual.
+
+### Convites
+
+1. Encontro com Vítor Hugo Menino — previsto para 2028; detalhes a confirmar.
+2. Juventudes em Movimento — iniciativa em preparação para aproximar jovens de diferentes casas espíritas.
+
+## Como atualizar os conteúdos
+
+Edite apenas o ficheiro correspondente:
+
+- Para adicionar, alterar ou remover um encontro, edite `js/encontros.js`.
+- Para adicionar, alterar ou remover um convite, edite `js/convites.js`.
+
+Cada ficheiro define uma lista em `window.AGENDA_DADOS`. Preserve os campos existentes nos objetos:
 
 - `id`: identificador único.
-- `titulo`: nome do evento ou iniciativa.
-- `data`: data no formato `AAAA-MM-DD`, quando conhecida; caso contrário, deixe vazio.
-- `dataFim`: data final, quando aplicável.
-- `dataTexto`: texto apresentado na página.
-- `local`: local ou indicação de que será confirmado.
+- `titulo`: título apresentado.
+- `data` e `dataFim`: datas no formato `AAAA-MM-DD`, quando conhecidas.
+- `dataTexto`: texto de data apresentado ao visitante.
+- `local`: local ou indicação de que está por confirmar.
 - `organizador`: entidade responsável, quando conhecida.
-- `categoria`: `Encontro`, `Projeto`, `Atividade regular` ou `Convite`.
-- `descricao`: breve apresentação.
-- `estado`: por exemplo, `Confirmado`, `Anunciado`, `Em preparação` ou `Regular`.
-- `url`: endereço externo, se existir; caso contrário, deixe vazio.
-- `urlTexto`: texto do link, se existir.
+- `categoria`: `Encontros` ou `Convites`.
+- `tipo`: classificação complementar opcional, por exemplo `Grupo de estudos`.
+- `descricao`: apresentação do evento ou iniciativa.
+- `estado`: situação editorial, como `Confirmado`, `Anunciado`, `Em preparação` ou `Regular`.
+- `url` e `urlTexto`: ligação principal opcional.
+- `links`: lista opcional de ligações adicionais, cada uma com `texto` e `url`.
 
-Não preencha datas, locais ou organizadores por suposição. Quando a informação não estiver confirmada, indique isso no campo de texto correspondente.
+Não invente datas, locais, organizadores ou estados. Quando uma informação não estiver confirmada, indique isso explicitamente.
 
-## Visualização local
+## Funcionamento local
 
-Como a página carrega `dados/eventos.json` com `fetch`, abra-a através de um servidor local, e não diretamente por `file://`.
+Os dados são carregados por ficheiros JavaScript locais, sem `fetch()` de JSON. Assim, a Agenda pode ser aberta diretamente pelo `index.html` e também funciona no GitHub Pages.
 
-Na pasta `Site ENJE`, execute:
+Para testar a partir da raiz do projeto, também pode executar:
 
 ```bash
 python -m http.server 8000
@@ -41,16 +69,11 @@ python -m http.server 8000
 
 Depois aceda a `http://localhost:8000/agenda-jovem/`.
 
-## Publicação
+## Princípios técnicos
 
-A pasta pode ser publicada dentro do mesmo repositório GitHub Pages. O endereço relativo será `/agenda-jovem/`, mantendo a página principal do ENJE independente.
-
-
-## Categorias da Agenda
-
-A Agenda Jovem possui apenas duas categorias:
-
-- **Encontros**: eventos, projetos, atividades regulares e iniciativas da juventude.
-- **Convites**: atividades promovidas por outras casas espíritas e divulgadas na Agenda.
-
-Para cadastrar um item, edite `dados/eventos.json` e use `"categoria": "Encontros"` ou `"categoria": "Convites"`.
+- Código organizado, legível e com responsabilidades separadas.
+- HTML semântico, navegação por teclado e foco visível.
+- Layout responsivo e animações compatíveis com `prefers-reduced-motion`.
+- Links externos com `rel="noopener noreferrer"`.
+- Dados separados da lógica de apresentação.
+- Sem dependência de backend ou serviços externos para carregar os conteúdos.

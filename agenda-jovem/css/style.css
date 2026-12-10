@@ -197,3 +197,12 @@ h1 em, h2 em { color: #477eae; font-style: italic; }
 .submit-event-button { display: inline-flex; align-items: center; gap: 18px; min-height: 48px; padding: 0 24px; color: white; background: #145a9a; font-size: 12px; font-weight: 700; letter-spacing: .04em; transition: background .2s ease, transform .2s ease; }
 .submit-event-button:hover { background: #0e477d; transform: translateY(-2px); }
 .submit-event-button span { font-size: 20px; }
+
+.event-type {
+  margin: 10px 0 0;
+  color: #52799d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
