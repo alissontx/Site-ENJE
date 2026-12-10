@@ -813,14 +813,6 @@ const encounters = [
     ]
   }
 ];
-
-// Complemento documental: recortes de imprensa reunidos no documento ENJE.docx.
-// Estes dados são acrescentados às fichas existentes sem alterar o desenho do site.
-// Distingue-se a divulgação prévia do relato posterior e assinalam-se as lacunas.
-
-// Transcrição do ficheiro "mapa enjes.xlsx".
-// Mantém os dados do mapa como fonte própria, sem os substituir silenciosamente
-// por informações de outras notícias. Divergências devem ser verificadas documentalmente.
 const spreadsheetArchive = {
   "1": {
     "number": "I",
@@ -1177,7 +1169,6 @@ const spreadsheetArchive = {
 function renderSpreadsheetRecord(id) {
   const record = spreadsheetArchive[id];
   if (!record) return "";
-  // Mostrar apenas dados concretos do levantamento, sem transformar lacunas em listas de "não indicado".
   const fields = [];
   if (record.location) fields.push(`Local registado no levantamento: ${record.location}`);
   if (record.date) fields.push(`Data registada no levantamento: ${record.date}`);
@@ -1396,10 +1387,6 @@ const pressArchive = {
     note: "A página identifica o XXXVII ENJE, em Leiria, nos dias 27 e 28 de abril de 2024, mas não contém texto suficiente para confirmar tema, organização, programa ou atividades."
   }
 };
-
-// Cada ENJE possui a sua própria imagem.
-// Para trocar a fotografia, substitua o ficheiro correspondente em /images/
-// sem precisar alterar o restante do JavaScript.
 const IMAGE_BASE = "images/";
 
 const grid = document.getElementById("encounterGrid");
@@ -1413,14 +1400,14 @@ function renderTimeline() {
 
   timeline.innerHTML = encounters.map(item => `
     <article class="timeline-item">
-      <span class="timeline-year">${item.year}</span>
+      <span class="timeline-year">${escapeHTML(item.year)}</span>
       <div class="timeline-line"></div>
       <div class="timeline-card ${item.id === 6 || item.id === 38 ? "featured" : ""}">
-        <span class="card-number">${item.number}</span>
-        <h3>${item.title}</h3>
-        <p class="location">${item.location}</p>
-        <p>${item.dates}</p>
-        <button class="details-btn" data-enje="${item.id}">Ver memória do encontro →</button>
+        <span class="card-number">${escapeHTML(item.number)}</span>
+        <h3>${escapeHTML(item.title)}</h3>
+        <p class="location">${escapeHTML(item.location)}</p>
+        <p>${escapeHTML(item.dates)}</p>
+        <button class="details-btn" type="button" data-enje="${item.id}" aria-label="Ver memória do ${escapeHTML(item.number)}">Ver memória do encontro →</button>
       </div>
     </article>
   `).join("");
@@ -1441,8 +1428,6 @@ function setupHorizontalTimeline() {
       viewport.scrollBy({ left: direction * Math.max(280, viewport.clientWidth * 0.78), behavior: "smooth" });
     });
   });
-
-  // Permite arrastar a linha do tempo com o rato; o toque continua nativo no telemóvel.
   let dragging = false, startX = 0, startScroll = 0;
   viewport.addEventListener("pointerdown", event => {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
@@ -1489,22 +1474,34 @@ function renderCards() {
     <article class="encounter-card">
       <div class="encounter-photo-wrap">
         <img src="${IMAGE_BASE + item.image.replace("images/", "")}"
-             alt="Fotografia do ${item.number}"
+             alt="Registo fotográfico do ${escapeHTML(item.number)}"
              class="encounter-photo"
-             onerror="this.src='images/placeholder.jpg'">
+             loading="lazy"
+             decoding="async">
       </div>
       <div class="encounter-info">
-        <span class="year">${item.year}</span>
-        <h3>${item.number}</h3>
-        <p><strong>${item.title}</strong></p>
-        <p>${item.location}</p>
-        <p>${item.dates}</p>
+        <span class="year">${escapeHTML(item.year)}</span>
+        <h3>${escapeHTML(item.number)}</h3>
+        <p><strong>${escapeHTML(item.title)}</strong></p>
+        <p>${escapeHTML(item.location)}</p>
+        <p>${escapeHTML(item.dates)}</p>
       </div>
-      <button class="details-btn" data-enje="${item.id}">Abrir memória →</button>
+      <button class="details-btn" type="button" data-enje="${item.id}" aria-label="Abrir memória do ${escapeHTML(item.number)}">Abrir memória →</button>
     </article>
   `).join("");
 
+  grid.querySelectorAll(".encounter-photo").forEach(image => {
+    image.addEventListener("error", () => {
+      image.onerror = null;
+      image.src = "images/placeholder.jpg";
+    }, { once: true });
+  });
+
   emptyState.style.display = filtered.length ? "none" : "block";
+  const resultsStatus = document.getElementById("searchResultsStatus");
+  if (resultsStatus) {
+    resultsStatus.textContent = `${filtered.length} ${filtered.length === 1 ? "encontro encontrado" : "encontros encontrados"}.`;
+  }
 
   document.querySelectorAll("[data-enje]").forEach(button => {
     button.addEventListener("click", () => openModal(Number(button.dataset.enje)));
@@ -1587,43 +1584,34 @@ document.getElementById("galleryNext").addEventListener("click", () => {
   activeGalleryIndex = (activeGalleryIndex + 1) % activeGalleryImages.length;
   showGalleryImage();
 });
-
-// Manifesto incorporado como fallback para pré-visualização local (file://).
-// A deteção automática de ficheiros novos continua a ser feita por gallery.php.
 const EMBEDDED_GALLERY_MANIFEST = {"enje-1985-01":["images/arquivo-enje/enje-1985-01/foto-01.jpg","images/arquivo-enje/enje-1985-01/foto-02.jpg","images/arquivo-enje/enje-1985-01/foto-03.jpg","images/arquivo-enje/enje-1985-01/foto-04.jpg","images/arquivo-enje/enje-1985-01/foto-05.jpg","images/arquivo-enje/enje-1985-01/foto-06.jpg","images/arquivo-enje/enje-1985-01/foto-07.jpg","images/arquivo-enje/enje-1985-01/foto-08.jpg","images/arquivo-enje/enje-1985-01/foto-09.jpg","images/arquivo-enje/enje-1985-01/foto-10.jpg","images/arquivo-enje/enje-1985-01/foto-11.jpg"],"enje-1986-02":["images/arquivo-enje/enje-1986-02/foto-01.png","images/arquivo-enje/enje-1986-02/foto-02.png","images/arquivo-enje/enje-1986-02/foto-03.png","images/arquivo-enje/enje-1986-02/foto-04.png","images/arquivo-enje/enje-1986-02/foto-05.png","images/arquivo-enje/enje-1986-02/foto-06.jpg"],"enje-1986-03":["images/arquivo-enje/enje-1986-03/foto-01.png","images/arquivo-enje/enje-1986-03/foto-02.png","images/arquivo-enje/enje-1986-03/foto-03.png","images/arquivo-enje/enje-1986-03/recorte-01.jpeg","images/arquivo-enje/enje-1986-03/recorte-02.jpeg","images/arquivo-enje/enje-1986-03/recorte-03.jpeg","images/arquivo-enje/enje-1986-03/recorte-04.jpeg","images/arquivo-enje/enje-1986-03/recorte-05.jpeg","images/arquivo-enje/enje-1986-03/recorte-06.jpeg","images/arquivo-enje/enje-1986-03/recorte-07.jpeg","images/arquivo-enje/enje-1986-03/recorte-08.jpeg","images/arquivo-enje/enje-1986-03/recorte-09.jpeg","images/arquivo-enje/enje-1986-03/recorte-10.jpeg","images/arquivo-enje/enje-1986-03/recorte-11.jpeg","images/arquivo-enje/enje-1986-03/recorte-12.jpeg","images/arquivo-enje/enje-1986-03/recorte-13.jpeg","images/arquivo-enje/enje-1986-03/recorte-14.jpeg","images/arquivo-enje/enje-1986-03/recorte-15.jpeg","images/arquivo-enje/enje-1986-03/recorte-16.jpeg","images/arquivo-enje/enje-1986-03/recorte-17.jpeg","images/arquivo-enje/enje-1986-03/recorte-18.jpeg","images/arquivo-enje/enje-1986-03/recorte-19.jpeg"],"enje-1987-04":["images/arquivo-enje/enje-1987-04/foto-01-assistencia-e-mesa.jpg","images/arquivo-enje/enje-1987-04/foto-02-assistencia-jovem.jpg","images/arquivo-enje/enje-1987-04/foto-03-mesa-do-encontro.jpg","images/arquivo-enje/enje-1987-04/foto-04-expositor-e-mesa.jpg","images/arquivo-enje/enje-1987-04/foto-05-assistencia-auditorio.jpg","images/arquivo-enje/enje-1987-04/foto-06-mesa-de-trabalhos.jpg"],"enje-1987-05":["images/arquivo-enje/enje-1987-05/foto-01.png","images/arquivo-enje/enje-1987-05/foto-02.jpg","images/arquivo-enje/enje-1987-05/foto-03.jpg","images/arquivo-enje/enje-1987-05/foto-04.jpeg","images/arquivo-enje/enje-1987-05/foto-05.jpeg","images/arquivo-enje/enje-1987-05/foto-06.jpeg","images/arquivo-enje/enje-1987-05/foto-07.jpeg","images/arquivo-enje/enje-1987-05/foto-08.jpeg","images/arquivo-enje/enje-1987-05/foto-09.jpeg","images/arquivo-enje/enje-1987-05/foto-10.jpeg","images/arquivo-enje/enje-1987-05/foto-11.jpeg","images/arquivo-enje/enje-1987-05/foto-12.jpeg","images/arquivo-enje/enje-1987-05/foto-13.jpeg","images/arquivo-enje/enje-1987-05/foto-14.jpeg","images/arquivo-enje/enje-1987-05/foto-15.jpeg","images/arquivo-enje/enje-1987-05/foto-16.jpeg","images/arquivo-enje/enje-1987-05/foto-17.jpeg","images/arquivo-enje/enje-1987-05/foto-18.jpeg","images/arquivo-enje/enje-1987-05/foto-19.jpeg","images/arquivo-enje/enje-1987-05/foto-20.jpeg","images/arquivo-enje/enje-1987-05/foto-21.jpeg","images/arquivo-enje/enje-1987-05/foto-22.jpeg","images/arquivo-enje/enje-1987-05/foto-23.jpeg","images/arquivo-enje/enje-1987-05/foto-24.jpeg","images/arquivo-enje/enje-1987-05/foto-25.jpeg","images/arquivo-enje/enje-1987-05/foto-26.jpeg","images/arquivo-enje/enje-1987-05/foto-27.jpeg","images/arquivo-enje/enje-1987-05/foto-28.jpeg","images/arquivo-enje/enje-1987-05/foto-29.jpeg","images/arquivo-enje/enje-1987-05/foto-30.jpeg","images/arquivo-enje/enje-1987-05/foto-31.jpeg","images/arquivo-enje/enje-1987-05/foto-32.jpeg","images/arquivo-enje/enje-1987-05/foto-33.jpeg","images/arquivo-enje/enje-1987-05/foto-34.jpeg","images/arquivo-enje/enje-1987-05/foto-35.jpeg","images/arquivo-enje/enje-1987-05/foto-36.jpeg","images/arquivo-enje/enje-1987-05/foto-37.jpeg","images/arquivo-enje/enje-1987-05/foto-38.jpeg","images/arquivo-enje/enje-1987-05/foto-39.jpeg","images/arquivo-enje/enje-1987-05/foto-40.jpeg","images/arquivo-enje/enje-1987-05/foto-41.jpeg","images/arquivo-enje/enje-1987-05/foto-42.jpeg","images/arquivo-enje/enje-1987-05/foto-43.jpeg","images/arquivo-enje/enje-1987-05/foto-44.jpeg","images/arquivo-enje/enje-1987-05/foto-45.jpeg","images/arquivo-enje/enje-1987-05/foto-46.jpeg","images/arquivo-enje/enje-1987-05/foto-47.jpeg","images/arquivo-enje/enje-1987-05/foto-48.jpeg","images/arquivo-enje/enje-1987-05/foto-49.jpeg","images/arquivo-enje/enje-1987-05/foto-50.jpeg","images/arquivo-enje/enje-1987-05/foto-51.jpeg","images/arquivo-enje/enje-1987-05/foto-52.jpeg","images/arquivo-enje/enje-1987-05/foto-53.jpeg","images/arquivo-enje/enje-1987-05/foto-54.jpeg","images/arquivo-enje/enje-1987-05/foto-55.jpeg","images/arquivo-enje/enje-1987-05/foto-56.jpeg","images/arquivo-enje/enje-1987-05/foto-57.jpeg","images/arquivo-enje/enje-1987-05/foto-58.jpeg","images/arquivo-enje/enje-1987-05/foto-59.jpeg","images/arquivo-enje/enje-1987-05/foto-60.jpeg"],"enje-1988-06":[],"enje-1989-07":[],"enje-1990-08":[],"enje-1991-09":[],"enje-1992-10":[],"enje-1994-11":[],"enje-1995-12":["images/arquivo-enje/enje-1995-12/foto-01.jpg","images/arquivo-enje/enje-1995-12/foto-02.jpg","images/arquivo-enje/enje-1995-12/foto-03.jpg"],"enje-1996-13":[],"enje-1997-14":[],"enje-1998-15":[],"enje-1999-16":[],"enje-2000-17":[],"enje-2001-18":[],"enje-2002-19":[],"enje-2003-20":[],"enje-2004-21":[],"enje-2005-22":["images/arquivo-enje/enje-2005-22/22-ENJE-DSC00747-VMarques.JPG","images/arquivo-enje/enje-2005-22/22-ENJE-DSC00751VMarques.JPG","images/arquivo-enje/enje-2005-22/22-ENJE-DSC00752VMarques.JPG","images/arquivo-enje/enje-2005-22/22-ENJE-DSC00761VMarques.JPG","images/arquivo-enje/enje-2005-22/22-ENJE_25-4-2005_DSC00684-VMarques.JPG"],"enje-2006-23":[],"enje-2007-24":[],"enje-2008-25":[],"enje-2009-26":[],"enje-2010-27":[],"enje-2011-28":[],"enje-2012-29":[],"enje-2013-30":[],"enje-2014-31":[],"enje-2015-32":[],"enje-2016-33":[],"enje-2017-34":[],"enje-2018-35":[],"enje-2019-36":[],"enje-2024-37":["images/arquivo-enje/enje-2024-37/foto-01.jpg","images/arquivo-enje/enje-2024-37/foto-02.jpg","images/arquivo-enje/enje-2024-37/foto-03.png","images/arquivo-enje/enje-2024-37/foto-04.png","images/arquivo-enje/enje-2024-37/foto-05.png","images/arquivo-enje/enje-2024-37/foto-06.png","images/arquivo-enje/enje-2024-37/foto-07.png","images/arquivo-enje/enje-2024-37/foto-08.png","images/arquivo-enje/enje-2024-37/foto-09.png","images/arquivo-enje/enje-2024-37/foto-10.png","images/arquivo-enje/enje-2024-37/foto-11.png","images/arquivo-enje/enje-2024-37/foto-12.png","images/arquivo-enje/enje-2024-37/foto-13.jpg","images/arquivo-enje/enje-2024-37/foto-14.jpg","images/arquivo-enje/enje-2024-37/foto-15.jpg","images/arquivo-enje/enje-2024-37/foto-16.jpg","images/arquivo-enje/enje-2024-37/foto-17.jpg","images/arquivo-enje/enje-2024-37/foto-18.jpg","images/arquivo-enje/enje-2024-37/foto-19.jpg","images/arquivo-enje/enje-2024-37/foto-20.jpg","images/arquivo-enje/enje-2024-37/foto-21.jpg","images/arquivo-enje/enje-2024-37/foto-22.jpg","images/arquivo-enje/enje-2024-37/foto-23.jpg","images/arquivo-enje/enje-2024-37/foto-24.jpg","images/arquivo-enje/enje-2024-37/foto-25.jpg","images/arquivo-enje/enje-2024-37/foto-26.jpg","images/arquivo-enje/enje-2024-37/foto-27.jpg","images/arquivo-enje/enje-2024-37/foto-28.jpg","images/arquivo-enje/enje-2024-37/foto-29.jpg","images/arquivo-enje/enje-2024-37/foto-30.jpg","images/arquivo-enje/enje-2024-37/foto-31.jpg","images/arquivo-enje/enje-2024-37/foto-32.jpg","images/arquivo-enje/enje-2024-37/foto-33.jpg","images/arquivo-enje/enje-2024-37/foto-34.jpg","images/arquivo-enje/enje-2024-37/foto-35.jpg","images/arquivo-enje/enje-2024-37/foto-36.jpg"],"enje-2026-38":["images/arquivo-enje/enje-2026-38/foto-01.jpeg","images/arquivo-enje/enje-2026-38/foto-02.jpeg","images/arquivo-enje/enje-2026-38/foto-03.jpeg","images/arquivo-enje/enje-2026-38/foto-04.jpeg","images/arquivo-enje/enje-2026-38/foto-05.jpeg","images/arquivo-enje/enje-2026-38/foto-06.jpeg","images/arquivo-enje/enje-2026-38/foto-07.jpeg","images/arquivo-enje/enje-2026-38/foto-08.jpeg","images/arquivo-enje/enje-2026-38/foto-09.jpeg","images/arquivo-enje/enje-2026-38/foto-10.jpeg","images/arquivo-enje/enje-2026-38/foto-11.jpeg","images/arquivo-enje/enje-2026-38/foto-12.jpeg","images/arquivo-enje/enje-2026-38/foto-13.jpeg","images/arquivo-enje/enje-2026-38/foto-14.jpeg","images/arquivo-enje/enje-2026-38/foto-15.jpeg","images/arquivo-enje/enje-2026-38/foto-16.jpeg","images/arquivo-enje/enje-2026-38/foto-17.jpeg","images/arquivo-enje/enje-2026-38/foto-18.jpeg"],"enje-2027-39":["images/arquivo-enje/enje-2027-39/foto-01.png","images/arquivo-enje/enje-2027-39/foto-02.png","images/arquivo-enje/enje-2027-39/foto-03.png","images/arquivo-enje/enje-2027-39/foto-04.png"]};
 
 async function loadEncounterGallery(item) {
   const folder = `enje-${item.year}-${String(item.id).padStart(2, "0")}`;
-
-  // 1) Método preferencial: PHP lista em tempo real os ficheiros da pasta.
   try {
-    const response = await fetch(`gallery.php?folder=${encodeURIComponent(folder)}&v=${Date.now()}`, { cache: "no-store" });
+    const response = await fetch(`gallery.php?folder=${encodeURIComponent(folder)}`, { cache: "no-store" });
     if (response.ok) {
       const result = await response.json();
       if (Array.isArray(result.images) && result.images.length) return result.images;
     }
   } catch (_) {
-    // file:// e alojamentos sem PHP não conseguem usar este endpoint.
   }
-
-  // 2) Tenta o manifesto externo em servidores HTTP.
   try {
-    const response = await fetch(`gallery-manifest.json?v=${Date.now()}`, { cache: "no-store" });
+    const response = await fetch("gallery-manifest.json", { cache: "no-store" });
     if (response.ok) {
       const manifest = await response.json();
       const images = manifest[folder];
       if (Array.isArray(images) && images.length) return images;
     }
   } catch (_) {
-    // fetch() de ficheiros locais costuma ser bloqueado pelos navegadores.
   }
-
-  // 3) Fallback incorporado: permite testar o ZIP abrindo index.html diretamente.
   const localImages = EMBEDDED_GALLERY_MANIFEST[folder];
   if (Array.isArray(localImages) && localImages.length) return localImages;
 
   return [item.image];
 }
+
+let previouslyFocusedElement = null;
 
 function openModal(id) {
   const item = encounters.find(encounter => encounter.id === id);
@@ -1645,9 +1633,6 @@ function openModal(id) {
 
   const details = document.getElementById("modalDetails");
   const press = pressArchive[item.id];
-  // Exibir a ficha sempre que o próprio encontro tiver informação documental.
-  // Antes, apenas o I ENJE era avaliado pelos seus campos; por isso, o XXXVIII ENJE
-  // tinha programa e oficinas no objeto, mas a janela não mostrava as secções.
   const hasItemDetails = [
     item.venue, item.origin, item.objectives, item.program, item.workshops,
     item.participants, item.observers, item.presentations, item.plannedProgram,
@@ -1691,6 +1676,7 @@ function openModal(id) {
   }
 
   const modal = document.getElementById("enjeModal");
+  previouslyFocusedElement = document.activeElement;
   loadEncounterGallery(item).then(images => {
     setGalleryImages(images.length ? images : [item.image], item);
   });
@@ -1698,12 +1684,17 @@ function openModal(id) {
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  modal.querySelector(".modal-close").focus();
 }
+
 function closeModal() {
   const modal = document.getElementById("enjeModal");
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  if (previouslyFocusedElement instanceof HTMLElement) {
+    previouslyFocusedElement.focus();
+  }
 }
 
 searchInput.addEventListener("input", renderCards);
@@ -1714,7 +1705,31 @@ document.querySelectorAll("[data-close-modal]").forEach(el => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeModal();
+  const modal = document.getElementById("enjeModal");
+
+  if (!modal.classList.contains("open")) return;
+
+  if (event.key === "Escape") {
+    closeModal();
+    return;
+  }
+
+  if (event.key === "Tab") {
+    const focusableElements = [...modal.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )];
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  }
 });
 
 const menuToggle = document.querySelector(".menu-toggle");
@@ -1731,8 +1746,6 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     menuToggle.setAttribute("aria-expanded", "false");
   });
 });
-
-// Filtros de anos gerados automaticamente a partir do arquivo.
 const years = [...new Set(encounters.map(item => item.year))].sort((a, b) => a - b);
 years.forEach(year => {
   const option = document.createElement("option");
@@ -1744,8 +1757,6 @@ years.forEach(year => {
 renderTimeline();
 setupHorizontalTimeline();
 renderCards();
-
-// Garante que o link do rodapé leva ao início da página em todos os navegadores.
 const backToTop = document.getElementById("backToTop");
 if (backToTop) {
   backToTop.addEventListener("click", event => {
